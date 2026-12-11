@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1BCS305 Leveled MCQs &amp; Structured Paper — VTU 2025 Scheme</title>
+  <style>
+    :root {
+      --bg-grad: linear-gradient(135deg, #1e1b4b 0%, #6d28d9 48%, #db2777 100%);
+      --paper: rgba(255, 255, 255, 0.98);
+      --ink: #0f172a;
+      --muted: #475569;
+      --shadow: 0 18px 42px rgba(15, 23, 42, 0.24);
+      --lvl1: #10b981;
+      --lvl2: #f59e0b;
+      --lvl3: #ef4444;
+      --c-def: #2563eb;
+      --c-syn: #9333ea;
+      --c-alg: #d97706;
+      --c-ex: #059669;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg-grad);
+      background-attachment: fixed;
+      color: var(--ink);
+      line-height: 1.6;
+      padding: 1.5rem 1rem 4rem;
+      min-height: 100vh;
+    }
+
+    .topbar {
+      max-width: 1020px;
+      margin: 0 auto 1.25rem;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      padding: 0.9rem 1.15rem;
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .btn {
+      border: none;
+      padding: 0.5rem 0.9rem;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.14s ease, filter 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.04);
+    }
+
+    .btn-tab {
+      background: #e0e7ff;
+      color: #3730a3;
+    }
+
+    .btn-tab.active {
+      background: linear-gradient(135deg, #4f46e5, #9333ea);
+      color: #ffffff;
+      box-shadow: 0 6px 14px rgba(79, 70, 229, 0.3);
+    }
+
+    .btn-lvl {
+      background: #f1f5f9;
+      color: #334155;
+      border: 1.5px solid #cbd5e1;
+    }
+
+    .btn-lvl.active[data-level="all"] {
+      background: linear-gradient(135deg, #06b6d4, #2563eb);
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    .btn-lvl.active[data-level="1"] {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    .btn-lvl.active[data-level="2"] {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    .btn-lvl.active[data-level="3"] {
+      background: linear-gradient(135deg, #ef4444, #be123c);
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    .btn-print {
+      background: linear-gradient(135deg, #ec4899, #9333ea);
+      color: #ffffff;
+    }
+
+    select.module-select {
+      padding: 0.48rem 0.8rem;
+      border-radius: 10px;
+      border: 2px solid #c7d2fe;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #312e81;
+      background: #ffffff;
+      cursor: pointer;
+    }
+
+    .paper {
+      max-width: 1020px;
+      margin: 0 auto;
+      background: var(--paper);
+      padding: 2.25rem 2.5rem;
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .paper::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 8px;
+      background: linear-gradient(90deg, #10b981, #06b6d4, #6366f1, #ec4899, #f59e0b, #ef4444);
+    }
+
+    .qp-header {
+      text-align: center;
+      padding-bottom: 1.15rem;
+      margin-bottom: 1.25rem;
+      border-bottom: 2px dashed #cbd5e1;
+    }
+
+    .chip-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .chip {
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.24rem 0.7rem;
+      border-radius: 999px;
+      background: #fdf2f8;
+      color: #be185d;
+      border: 1px solid #fbcfe8;
+    }
+
+    .qp-header h1 {
+      font-size: 1.38rem;
+      font-weight: 900;
+      background: linear-gradient(90deg, #1e1b4b, #9d174d, #047857);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 0.2rem;
+    }
+
+    .qp-header .sub {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 0.75rem;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 0.6rem;
+      font-size: 0.89rem;
+      background: linear-gradient(90deg, #eef2ff, #fdf4ff, #ecfdf5);
+      padding: 0.8rem 1rem;
+      border-radius: 14px;
+      border: 1px solid #ddd6fe;
+      text-align: left;
+    }
+
+    .section-banner {
+      margin-top: 1.5rem;
+      margin-bottom: 1rem;
+      padding: 0.65rem 1rem;
+      border-radius: 14px;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.95rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .banner-mcq {
+      background: linear-gradient(90deg, #2563eb, #9333ea);
+    }
+
+    .banner-desc {
+      background: linear-gradient(90deg, #059669, #2563eb);
+    }
+
+    .lvl-badge {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      color: #ffffff;
+    }
+
+    .lvl-1 { background: var(--lvl1); }
+    .lvl-2 { background: var(--lvl2); }
+    .lvl-3 { background: var(--lvl3); }
+
+    /* MCQ Styles */
+    .mcq-score-bar {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 0.8rem 1.1rem;
+      margin-bottom: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-weight: 700;
+    }
+
+    .mcq-card {
+      border: 2px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 1rem 1.15rem;
+      margin-bottom: 0.95rem;
+      background: #ffffff;
+    }
+
+    .mcq-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .mcq-meta {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .mcq-q {
+      font-weight: 700;
+      font-size: 0.98rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .mcq-opts {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.5rem;
+    }
+
+    @media (min-width: 600px) {
+      .mcq-opts {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .mcq-opt-btn {
+      text-align: left;
+      padding: 0.65rem 0.85rem;
+      border-radius: 10px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      color: var(--ink);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .mcq-opt-btn:hover:not(:disabled) {
+      border-color: #6366f1;
+      background: #eef2ff;
+    }
+
+    .mcq-opt-btn.correct {
+      background: #dcfce7;
+      border-color: #16a34a;
+      color: #14532d;
+      font-weight: 700;
+    }
+
+    .mcq-opt-btn.wrong {
+      background: #ffe4e6;
+      border-color: #e11d48;
+      color: #881337;
+    }
+
+    .mcq-feedback {
+      display: none;
+      margin-top: 0.65rem;
+      padding: 0.65rem 0.85rem;
+      border-radius: 10px;
+      background: #f0f9ff;
+      border-left: 4px solid #0284c7;
+      font-size: 0.89rem;
+    }
+
+    .mcq-feedback.visible {
+      display: block;
+    }
+
+    /* Descriptive Styles */
+    .desc-card {
+      border: 2px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 1rem 1.15rem;
+      margin-bottom: 0.95rem;
+      background: #ffffff;
+    }
+
+    .desc-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .marks {
+      font-weight: 800;
+      color: #312e81;
+      font-size: 0.84rem;
+      background: #e0e7ff;
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+    }
+
+    .toggle-ans-btn {
+      margin-top: 0.6rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.3rem 0.8rem;
+      border-radius: 8px;
+      border: none;
+      background: linear-gradient(135deg, #06b6d4, #2563eb);
+      color: #ffffff;
+      cursor: pointer;
+    }
+
+    .toggle-ans-btn.open {
+      background: linear-gradient(135deg, #ec4899, #db2777);
+    }
+
+    .answer-box {
+      display: none;
+      margin-top: 0.8rem;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .answer-box.visible {
+      display: flex;
+    }
+
+    .part-card {
+      border-radius: 10px;
+      padding: 0.7rem 0.9rem;
+      font-size: 0.9rem;
+    }
+
+    .part-def { background: #eff6ff; border-left: 4px solid var(--c-def); }
+    .part-syn { background: #faf5ff; border-left: 4px solid var(--c-syn); }
+    .part-alg { background: #fffbeb; border-left: 4px solid var(--c-alg); }
+    .part-ex  { background: #ecfdf5; border-left: 4px solid var(--c-ex); }
+
+    .part-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.1rem 0.48rem;
+      border-radius: 5px;
+      margin-bottom: 0.3rem;
+      color: #ffffff;
+    }
+
+    .part-def .part-tag { background: var(--c-def); }
+    .part-syn .part-tag { background: var(--c-syn); }
+    .part-alg .part-tag { background: var(--c-alg); }
+    .part-ex  .part-tag { background: var(--c-ex); }
+
+    pre {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 0.65rem 0.8rem;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 0.82rem;
+      line-height: 1.45;
+      margin-top: 0.3rem;
+      font-family: Consolas, Monaco, "Courier New", monospace;
+    }
+
+    code {
+      font-family: Consolas, Monaco, "Courier New", monospace;
+      font-size: 0.88em;
+      background: rgba(15, 23, 42, 0.07);
+      padding: 0.08rem 0.3rem;
+      border-radius: 4px;
+    }
+
+    pre code {
+      background: transparent;
+      padding: 0;
+      font-size: inherit;
+    }
+
+    .hidden-section {
+      display: none;
+    }
+
+    @media print {
+      body { background: #ffffff; padding: 0; }
+      .topbar, .toggle-ans-btn { display: none; }
+      .paper { box-shadow: none; padding: 0; max-width: 100%; border-radius: 0; }
+      .paper::before { display: none; }
+      .hidden-section { display: block !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="btn-group">
+      <button type="button" class="btn btn-tab active" data-view="both">MCQs + Paper</button>
+      <button type="button" class="btn btn-tab" data-view="mcqs">MCQs Only</button>
+      <button type="button" class="btn btn-tab" data-view="paper">Paper Only</button>
+    </div>
+
+    <div class="btn-group" id="level-buttons">
+      <button type="button" class="btn btn-lvl active" data-level="all">All Levels</button>
+      <button type="button" class="btn btn-lvl" data-level="1">Level 1 (Easy)</button>
+      <button type="button" class="btn btn-lvl" data-level="2">Level 2 (Medium)</button>
+      <button type="button" class="btn btn-lvl" data-level="3">Level 3 (Hard)</button>
+    </div>
+
+    <div class="btn-group">
+      <select class="module-select" id="module-filter" aria-label="Filter by Module">
+        <option value="all">All Modules (1–5)</option>
+        <option value="1">Module 1</option>
+        <option value="2">Module 2</option>
+        <option value="3">Module 3</option>
+        <option value="4">Module 4</option>
+        <option value="5">Module 5</option>
+      </select>
+      <button type="button" class="btn btn-print" onclick="window.print()">Print / PDF</button>
+    </div>
+  </div>
+
+  <main class="paper">
+    <header class="qp-header">
+      <div class="chip-row">
+        <span class="chip">VTU 2025 Scheme</span>
+        <span class="chip">3rd Semester</span>
+        <span class="chip">Levels 1 • 2 • 3</span>
+        <span class="chip">MCQs + Structured Answers</span>
+      </div>
+      <h1>Visvesvaraya Technological University, Belagavi</h1>
+      <div class="sub">Data Structures &amp; Applications — Leveled MCQs &amp; Question Paper</div>
+      <div class="meta-grid">
+        <div><strong>Course:</strong> Data Structures &amp; Applications</div>
+        <div><strong>Course Code:</strong> <code>1BCS305</code></div>
+        <div><strong>Levels:</strong> 1 (Easy) • 2 (Medium) • 3 (Hard)</div>
+        <div><strong>Duration:</strong> 3 Hours</div>
+      </div>
+    </header>
+
+    <section id="mcq-section">
+      <div class="section-banner banner-mcq">
+        <span>Part A — Leveled Multiple Choice Questions (MCQs)</span>
+        <span id="mcq-badge">Filtered View</span>
+      </div>
+
+      <div class="mcq-score-bar">
+        <div id="mcq-score-text">MCQ Score: 0 / 0 attempted</div>
+        <button type="button" class="btn btn-lvl" id="reset-mcq-btn">Reset MCQ Attempts</button>
+      </div>
+
+      <div id="mcq-list"></div>
+    </section>
+
+    <section id="paper-section">
+      <div class="section-banner banner-desc">
+        <span>Part B — Leveled Descriptive Questions &amp; Structured Solutions</span>
+        <button type="button" class="btn btn-tab" id="toggle-all-desc-btn" style="background:#ffffff;color:#0f172a;">Reveal All Answers</button>
+      </div>
+
+      <div id="desc-list"></div>
+    </section>
+  </main>
+
+  <script>
+    const levelNames = {
+      1: "Level 1 • Easy",
+      2: "Level 2 • Medium",
+      3: "Level 3 • Hard"
+    };
+
+    const mcqsData = [
+      { id: "M1", module: 1, level: 1, q: "Which C function allocates memory dynamically and initializes all bytes to zero?", opts: { A: "malloc()", B: "calloc()", C: "realloc()", D: "free()" }, ans: "B", exp: "calloc(n, size) allocates contiguous memory and initializes every byte to 0." },
+      { id: "M2", module: 1, level: 2, q: "In triplet representation of a sparse matrix, what does row 0 typically store?", opts: { A: "First non-zero element", B: "Column sums", C: "(total_rows, total_cols, non_zero_count)", D: "Transpose indices" }, ans: "C", exp: "Row 0 acts as the header storing matrix dimensions and total non-zero count." },
+      { id: "M3", module: 1, level: 3, q: "What is the time complexity of the fast transpose algorithm for a sparse matrix with c columns and t non-zero entries?", opts: { A: "O(c * t)", B: "O(c + t)", C: "O(t^2)", D: "O(c^2 + t)" }, ans: "B", exp: "Fast transpose uses row_terms and starting_pos arrays to place entries in O(c + t) time." },
+
+      { id: "M4", module: 2, level: 1, q: "Which principle governs a stack?", opts: { A: "FIFO", B: "LIFO", C: "Priority order", D: "Random access" }, ans: "B", exp: "Stacks follow Last-In, First-Out (LIFO)." },
+      { id: "M5", module: 2, level: 2, q: "What is the main drawback of a simple linear array queue?", opts: { A: "Cannot store integers", B: "False overflow when rear reaches MAX - 1 despite empty front slots", C: "Requires two pointers per node", D: "O(n) dequeue always" }, ans: "B", exp: "Advancing front leaves unused slots at the start that a simple linear queue cannot reuse." },
+      { id: "M6", module: 2, level: 3, q: "What is the result of evaluating the postfix expression: 6 2 3 + - 3 8 2 / + * 2 ^ 3 + ?", opts: { A: "49", B: "52", C: "55", D: "43" }, ans: "B", exp: "(6 - (2+3)) * (3 + (8/2)) ^ 2 + 3 = 1 * 7^2 + 3 = 52." },
+
+      { id: "M7", module: 3, level: 1, q: "In a circular queue of capacity C, how is index wrap-around computed on insertion?", opts: { A: "rear + 1", B: "(rear + 1) % C", C: "(rear - 1) % C", D: "rear * 2 % C" }, ans: "B", exp: "Modulo arithmetic (rear + 1) % C wraps index C back to 0." },
+      { id: "M8", module: 3, level: 2, q: "Which pointer field(s) does a doubly linked list node have compared to a singly linked list node?", opts: { A: "Only next", B: "Only prev", C: "Both prev and next", D: "Parent and child" }, ans: "C", exp: "Each DLL node has prev and next pointers for bidirectional traversal." },
+      { id: "M9", module: 3, level: 3, q: "When maintaining two stacks in a single array of size N to maximize space usage, when does overflow occur?", opts: { A: "Whenever stack 1 has N/2 items", B: "Only when top1 + 1 == top2", C: "Whenever top2 == 0", D: "After N/2 pops" }, ans: "B", exp: "Growing from 0 and N - 1 lets both stacks share space until their tops meet." },
+
+      { id: "M10", module: 4, level: 1, q: "What is the maximum number of nodes at level l (root at level 0) in a binary tree?", opts: { A: "2*l", B: "2^l", C: "2^(l+1) - 1", D: "l^2" }, ans: "B", exp: "At level l, a binary tree can have at most 2^l nodes." },
+      { id: "M11", module: 4, level: 2, q: "In a non-empty binary tree, if n2 is the number of degree-2 nodes, how many leaf nodes (n0) exist?", opts: { A: "n2 - 1", B: "n2", C: "n2 + 1", D: "2 * n2" }, ans: "C", exp: "A standard binary tree identity states n0 = n2 + 1." },
+      { id: "M12", module: 4, level: 3, q: "How many distinct binary tree structures can be formed with n = 3 nodes using Catalan numbers?", opts: { A: "3", B: "5", C: "6", D: "14" }, ans: "B", exp: "C_3 = (2*3)! / (4! * 3!) = 720 / 144 = 5." },
+
+      { id: "M13", module: 5, level: 1, q: "Which data structure is standard for Breadth-First Search (BFS) traversal?", opts: { A: "Queue", B: "Stack", C: "Binary Search Tree", D: "Hash table" }, ans: "A", exp: "BFS uses a FIFO queue to explore vertices level by level." },
+      { id: "M14", module: 5, level: 2, q: "Which collision resolution technique stores multiple colliding keys in a list at each hash slot?", opts: { A: "Linear probing", B: "Chaining", C: "Double hashing", D: "Rehashing" }, ans: "B", exp: "Chaining maintains a linked list/bucket of entries for each hash index." },
+      { id: "M15", module: 5, level: 3, q: "What is the leftist property required in a min/max leftist tree?", opts: { A: "All leaves must be at the same depth", B: "npl(left) >= npl(right) for every node", C: "Every node must have 2 children", D: "Height must be <= log2(n)" }, ans: "B", exp: "Leftist trees require null path length npl(left) >= npl(right) so the right spine is short." }
+    ];
+
+    const descData = [
+      { id: "D1", module: 1, level: 1, qno: "Q1(a).", marks: "(06 Marks)", text: "Classify primitive vs. non-primitive data structures and explain dynamic allocation functions in C (<code>malloc</code>, <code>calloc</code>, <code>realloc</code>, <code>free</code>).", def: "Primitive types are basic scalar types (<code>int</code>, <code>char</code>, <code>float</code>); non-primitive types group data linearly or non-linearly. Dynamic allocation reserves heap memory at runtime.", syn: "<pre><code>p = malloc(n * sizeof(int));\nq = calloc(n, sizeof(int));\np = realloc(p, m * sizeof(int));\nfree(p);</code></pre>", alg: "1. Allocate via <code>malloc</code> or <code>calloc</code>.<br/>2. Verify pointer is not <code>NULL</code>.<br/>3. Resize via <code>realloc</code> if needed.<br/>4. Release via <code>free</code>.", ex: "<code>int *a = calloc(4, sizeof(int));</code> creates four zero-initialized ints." },
+      { id: "D2", module: 1, level: 2, qno: "Q1(b).", marks: "(08 Marks)", text: "Represent polynomials using an array of structures in C and write a function to add two polynomials.", def: "Each term stores <code>coeff</code> and <code>exp</code> in a struct; an array of structs ordered by descending exponent represents a polynomial.", syn: "<pre><code>typedef struct { int coeff, exp; } Term;</code></pre>", alg: "1. Compare exponents at pointers <code>i</code> and <code>j</code>.<br/>2. Sum matching exponents; copy larger exponent term otherwise.<br/>3. Copy any remaining terms.", ex: "(<code>3x<sup>2</sup> + 4x</code>) + (<code>2x<sup>2</sup> + x</code>) = <code>5x<sup>2</sup> + 5x</code>." },
+      { id: "D3", module: 1, level: 3, qno: "Q2(c).", marks: "(08 Marks)", text: "Explain the fast transpose algorithm for a sparse matrix and analyze its time complexity.", def: "Fast transpose builds the transposed triplet array in a single pass using column counts and starting offsets.", syn: "<pre><code>startingPos[i] = startingPos[i-1] + rowTerms[i-1];</code></pre>", alg: "1. Count non-zeros per column into <code>rowTerms</code>.<br/>2. Prefix-sum into <code>startingPos</code>.<br/>3. Place each swapped triple at <code>startingPos[col]++</code>.", ex: "Runs in <code>O(cols + terms)</code> time rather than <code>O(cols * terms)</code>." },
+
+      { id: "D4", module: 2, level: 1, qno: "Q3(a).", marks: "(07 Marks)", text: "Define a stack and write C routines for <code>push()</code>, <code>pop()</code>, and <code>display()</code> with overflow/underflow checks.", def: "A stack is a LIFO structure where insertions and deletions occur only at <code>top</code>.", syn: "<pre><code>if (top == MAX - 1) /* Overflow */\nif (top == -1)       /* Underflow */</code></pre>", alg: "1. Increment <code>top</code> and store on push.<br/>2. Read and decrement <code>top</code> on pop.<br/>3. Print from <code>top</code> down to <code>0</code> on display.", ex: "Pushing <code>1</code>, <code>2</code> pops <code>2</code> first." },
+      { id: "D5", module: 2, level: 2, qno: "Q4(b).", marks: "(08 Marks)", text: "Define a linear queue, implement array operations, and explain its drawbacks.", def: "A linear queue is FIFO (enqueue at <code>rear</code>, dequeue at <code>front</code>) but suffers from false overflow when <code>rear == MAX - 1</code>.", syn: "<pre><code>q[++rear] = val; /* enqueue */\nreturn q[front++]; /* dequeue */</code></pre>", alg: "1. Check full/empty bounds.<br/>2. Advance <code>rear</code> on enqueue; advance <code>front</code> on dequeue.", ex: "After 5 enqueues and 5 dequeues, a linear array queue can appear full despite 0 active elements." },
+      { id: "D6", module: 2, level: 3, qno: "Q4(c).", marks: "(06 Marks)", text: "Trace postfix evaluation for <code>6 2 3 + - 3 8 2 / + * 2 ^ 3 +</code>.", def: "Scan tokens left to right; push operands and evaluate binary operators on popped operands.", syn: "<pre><code>val2 = pop(); val1 = pop(); push(eval(val1, val2, op));</code></pre>", alg: "1. <code>2+3=5</code>, <code>6-5=1</code>.<br/>2. <code>8/2=4</code>, <code>3+4=7</code>, <code>1*7=7</code>.<br/>3. <code>7^2=49</code>, <code>49+3=52</code>.", ex: "Final evaluated result is <strong><code>52</code></strong>." },
+
+      { id: "D7", module: 3, level: 1, qno: "Q5(b).", marks: "(08 Marks)", text: "Write C functions for a Singly Linked List: insert at front, delete by key, and display.", def: "A singly linked list links dynamically allocated nodes sequentially via <code>next</code> pointers.", syn: "<pre><code>typedef struct Node { int data; struct Node *next; } Node;</code></pre>", alg: "1. Link new node to <code>head</code> and update <code>head</code>.<br/>2. Unlink matching key node and <code>free</code> it.<br/>3. Traverse until <code>NULL</code>.", ex: "<code>10 -&gt; 20 -&gt; NULL</code> after inserting <code>10</code> then <code>20</code> at front." },
+      { id: "D8", module: 3, level: 2, qno: "Q5(a).", marks: "(08 Marks)", text: "Explain a circular queue using dynamic arrays with wrap-around insertion and deletion.", def: "A circular queue wraps indices with modulo arithmetic and dynamically resizes when full.", syn: "<pre><code>rear = (rear + 1) % cap;\nfront = (front + 1) % cap;</code></pre>", alg: "1. Double capacity if full.<br/>2. Advance <code>rear</code> or <code>front</code> modulo <code>cap</code>.", ex: "Index <code>4</code> in size <code>5</code> wraps to <code>0</code>." },
+      { id: "D9", module: 3, level: 3, qno: "Q6(b).", marks: "(08 Marks)", text: "Explain a Doubly Linked List and write functions for insertion at a position and rear deletion.", def: "Each DLL node holds <code>prev</code>, <code>data</code>, and <code>next</code> for two-way traversal.", syn: "<pre><code>typedef struct DNode { int data; struct DNode *prev, *next; } DNode;</code></pre>", alg: "1. Adjust <code>prev</code> and <code>next</code> links at target position.<br/>2. Detach and free tail node.", ex: "<code>10 &lt;-&gt; 20 &lt;-&gt; 30</code> &rarr; <code>10 &lt;-&gt; 20</code> after deleting rear." },
+
+      { id: "D10", module: 4, level: 1, qno: "Q7(a).", marks: "(07 Marks)", text: "Define a binary tree and state key properties (nodes at level <em>l</em>, height <em>h</em>, leaf vs. degree-2 nodes).", def: "A binary tree has at most two children per node (left and right).", syn: "<pre><code>max_level(l) = 2^l;\nmax_height(h) = 2^(h+1) - 1;\nn0 = n2 + 1;</code></pre>", alg: "1. Level <code>0</code> has 1 root.<br/>2. Sum powers of 2 up to height <code>h</code>.<br/>3. Relate internal degree-2 nodes to leaves.", ex: "Height <code>2</code> has up to <code>7</code> nodes." },
+      { id: "D11", module: 4, level: 2, qno: "Q8(b).", marks: "(08 Marks)", text: "Define a BST, insert <code>45, 15, 79, 90, 10, 55, 12, 20, 50</code>, and write a search function.", def: "A BST maintains left subtree &lt; root &lt; right subtree for every node.", syn: "<pre><code>if (key &lt; r-&gt;data) search(r-&gt;left, key);</code></pre>", alg: "1. Compare key with current node.<br/>2. Branch left if smaller, right if larger.", ex: "<code>45</code> is root; <code>15</code> and <code>79</code> are its children." },
+      { id: "D12", module: 4, level: 3, qno: "Q8(c).", marks: "(06 Marks)", text: "Explain the three BST deletion cases and counting distinct binary trees via Catalan numbers.", def: "BST deletion removes leaf, 1-child, or 2-child nodes while preserving order; Catalan numbers count distinct shapes.", syn: "<pre><code>C_n = (2n)! / ((n + 1)! * n!);</code></pre>", alg: "1. 0 children: free node.<br/>2. 1 child: link parent to child.<br/>3. 2 children: replace with inorder successor and delete successor.", ex: "<code>3</code> nodes form <code>C_3 = 5</code> distinct binary trees." },
+
+      { id: "D13", module: 5, level: 1, qno: "Q9(a).", marks: "(06 Marks)", text: "Define the Graph ADT and compare adjacency matrix vs. adjacency list representations.", def: "A Graph ADT represents vertices <code>V</code> and edges <code>E</code> with adjacency and traversal operations.", syn: "<pre><code>int adjMat[V][V];\nNode *adjList[V];</code></pre>", alg: "1. Matrix uses <code>O(V<sup>2</sup>)</code> space with <code>O(1)</code> edge check.<br/>2. List uses <code>O(V + E)</code> space and lists neighbors compactly.", ex: "Edge <code>(0,1)</code> sets <code>adjMat[0][1] = 1</code>." },
+      { id: "D14", module: 5, level: 2, qno: "Q9(b).", marks: "(08 Marks)", text: "Write BFS and DFS traversal algorithms/functions and trace both.", def: "BFS explores level-wise via a queue; DFS explores depth-wise via recursion/stack.", syn: "<pre><code>void bfs(int s); void dfs(int v);</code></pre>", alg: "1. Track <code>visited[]</code> to avoid cycles.<br/>2. Use queue for BFS; recursion/stack for DFS.", ex: "Both visit <code>0, 1, 2</code> on path <code>0 - 1 - 2</code>." },
+      { id: "D15", module: 5, level: 3, qno: "Q10(c).", marks: "(08 Marks)", text: "Define a Leftist Tree, explain <code>npl</code> and the leftist property, and illustrate melding.", def: "A leftist tree is a heap-ordered binary tree where <code>npl(left) &ge; npl(right)</code> for every node.", syn: "<pre><code>npl(x) = 1 + min(npl(x-&gt;left), npl(x-&gt;right));</code></pre>", alg: "1. Merge smaller root's right child with other tree.<br/>2. Swap children if <code>npl(left) &lt; npl(right)</code>.<br/>3. Recompute <code>npl</code> in <code>O(log n)</code>.", ex: "Melding two min-leftist heaps preserves min-heap order and leftist balance." }
+    ];
+
+    let activeView = "both";
+    let activeLevel = "all";
+    let activeModule = "all";
+    const userAnswers = {};
+
+    const mcqSection = document.getElementById("mcq-section");
+    const paperSection = document.getElementById("paper-section");
+    const mcqList = document.getElementById("mcq-list");
+    const descList = document.getElementById("desc-list");
+    const mcqScoreText = document.getElementById("mcq-score-text");
+    const mcqBadge = document.getElementById("mcq-badge");
+    const moduleFilter = document.getElementById("module-filter");
+    const resetMcqBtn = document.getElementById("reset-mcq-btn");
+    const toggleAllDescBtn = document.getElementById("toggle-all-desc-btn");
+
+    function matchesFilters(item) {
+      const modOk = activeModule === "all" || String(item.module) === activeModule;
+      const lvlOk = activeLevel === "all" || String(item.level) === activeLevel;
+      return modOk && lvlOk;
+    }
+
+    function updateMcqScore() {
+      const visibleMcqs = mcqsData.filter(matchesFilters);
+      let attempted = 0;
+      let correct = 0;
+      visibleMcqs.forEach((m) => {
+        if (userAnswers[m.id]) {
+          attempted++;
+          if (userAnswers[m.id] === m.ans) correct++;
+        }
+      });
+      mcqScoreText.textContent = `MCQ Score: ${correct} / ${attempted} attempted (${visibleMcqs.length} shown)`;
+      mcqBadge.textContent = `${activeLevel === "all" ? "All Levels" : levelNames[activeLevel]} • ${activeModule === "all" ? "All Modules" : "Module " + activeModule}`;
+    }
+
+    function renderMcqs() {
+      const visibleMcqs = mcqsData.filter(matchesFilters);
+      mcqList.innerHTML = visibleMcqs.length ? "" : "<p style='padding:0.5rem 0;color:#64748b;'>No MCQs match this level + module filter.</p>";
+
+      visibleMcqs.forEach((m, idx) => {
+        const card = document.createElement("div");
+        card.className = "mcq-card";
+
+        const top = document.createElement("div");
+        top.className = "mcq-top";
+        top.innerHTML = `
+          <span class="lvl-badge lvl-${m.level}">${levelNames[m.level]}</span>
+          <span class="mcq-meta">MCQ #${idx + 1} • Module ${m.module}</span>
+        `;
+        card.appendChild(top);
+
+        const qEl = document.createElement("div");
+        qEl.className = "mcq-q";
+        qEl.textContent = m.q;
+        card.appendChild(qEl);
+
+        const optsDiv = document.createElement("div");
+        optsDiv.className = "mcq-opts";
+
+        const picked = userAnswers[m.id];
+
+        Object.entries(m.opts).forEach(([key, val]) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "mcq-opt-btn";
+          btn.textContent = `${key}. ${val}`;
+          if (picked) {
+            btn.disabled = true;
+            if (key === m.ans) btn.classList.add("correct");
+            else if (key === picked) btn.classList.add("wrong");
+          }
+          btn.addEventListener("click", () => {
+            userAnswers[m.id] = key;
+            renderMcqs();
+          });
+          optsDiv.appendChild(btn);
+        });
+
+        card.appendChild(optsDiv);
+
+        const fb = document.createElement("div");
+        fb.className = "mcq-feedback" + (picked ? " visible" : "");
+        if (picked) {
+          const status = picked === m.ans ? "Correct!" : `Incorrect (Answer: ${m.ans}).`;
+          fb.innerHTML = `<strong>${status}</strong> ${m.exp}`;
+        }
+        card.appendChild(fb);
+        mcqList.appendChild(card);
+      });
+
+      updateMcqScore();
+    }
+
+    function renderDesc() {
+      const visibleDesc = descData.filter(matchesFilters);
+      descList.innerHTML = visibleDesc.length ? "" : "<p style='padding:0.5rem 0;color:#64748b;'>No descriptive questions match this level + module filter.</p>";
+
+      visibleDesc.forEach((d) => {
+        const card = document.createElement("div");
+        card.className = "desc-card";
+
+        const top = document.createElement("div");
+        top.className = "desc-top";
+        top.innerHTML = `
+          <div>
+            <strong style="margin-right:0.4rem;">${d.qno}</strong>
+            <span class="lvl-badge lvl-${d.level}">${levelNames[d.level]}</span>
+            <span class="mcq-meta" style="margin-left:0.4rem;">Module ${d.module}</span>
+          </div>
+          <span class="marks">${d.marks}</span>
+        `;
+        card.appendChild(top);
+
+        const qText = document.createElement("div");
+        qText.innerHTML = d.text;
+        card.appendChild(qText);
+
+        const ansBox = document.createElement("div");
+        ansBox.className = "answer-box";
+        ansBox.innerHTML = `
+          <div class="part-card part-def"><span class="part-tag">Definition</span><div>${d.def}</div></div>
+          <div class="part-card part-syn"><span class="part-tag">Syntax</span><div>${d.syn}</div></div>
+          <div class="part-card part-alg"><span class="part-tag">Algorithm</span><div>${d.alg}</div></div>
+          <div class="part-card part-ex"><span class="part-tag">Example</span><div>${d.ex}</div></div>
+        `;
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "toggle-ans-btn";
+        btn.textContent = "Show Structured Answer";
+        btn.addEventListener("click", () => {
+          const open = ansBox.classList.toggle("visible");
+          btn.classList.toggle("open", open);
+          btn.textContent = open ? "Hide Answer" : "Show Structured Answer";
+        });
+
+        card.appendChild(btn);
+        card.appendChild(ansBox);
+        descList.appendChild(card);
+      });
+    }
+
+    function syncViews() {
+      mcqSection.classList.toggle("hidden-section", activeView === "paper");
+      paperSection.classList.toggle("hidden-section", activeView === "mcqs");
+      renderMcqs();
+      renderDesc();
+    }
+
+    document.querySelectorAll(".btn-tab[data-view]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".btn-tab[data-view]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeView = btn.dataset.view;
+        syncViews();
+      });
+    });
+
+    document.querySelectorAll(".btn-lvl[data-level]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".btn-lvl[data-level]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeLevel = btn.dataset.level;
+        renderMcqs();
+        renderDesc();
+      });
+    });
+
+    moduleFilter.addEventListener("change", () => {
+      activeModule = moduleFilter.value;
+      renderMcqs();
+      renderDesc();
+    });
+
+    resetMcqBtn.addEventListener("click", () => {
+      Object.keys(userAnswers).forEach((k) => delete userAnswers[k]);
+      renderMcqs();
+    });
+
+    let allDescRevealed = false;
+    toggleAllDescBtn.addEventListener("click", () => {
+      allDescRevealed = !allDescRevealed;
+      document.querySelectorAll("#desc-list .answer-box").forEach((box) => box.classList.toggle("visible", allDescRevealed));
+      document.querySelectorAll("#desc-list .toggle-ans-btn").forEach((b) => {
+        b.classList.toggle("open", allDescRevealed);
+        b.textContent = allDescRevealed ? "Hide Answer" : "Show Structured Answer";
+      });
+      toggleAllDescBtn.textContent = allDescRevealed ? "Hide All Answers" : "Reveal All Answers";
+    });
+
+    syncViews();
+  </script>
+</body>
+</html>
